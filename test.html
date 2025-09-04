@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Booking Form</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #2193b0, #6dd5ed);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      width: 600px;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    h3 {
+      margin-top: 25px;
+      color: #2193b0;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+      font-size: 18px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+    .inline-options {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+    }
+    .inline-options label {
+      font-weight: normal;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #2193b0;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    button:hover {
+      background: #176d80;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Travel Booking Form</h2>
+    <form id="travelForm" novalidate>
+      
+      <!-- Personal Information -->
+      <h3>Personal Information</h3>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" required>
+
+      <label for="mobile">Mobile Number:</label>
+      <input type="tel" id="mobile" required>
+
+      <label>Gender:</label>
+      <div class="inline-options">
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+
+      <label for="nationality">Nationality:</label>
+      <input type="text" id="nationality" required>
+
+      <!-- Travel Details -->
+      <h3>Travel Details</h3>
+      <label for="from">Departure City:</label>
+      <select id="from" required>
+        <option value="">-- Select City --</option>
+        <option value="New York, USA">New York, USA</option>
+        <option value="London, UK">London, UK</option>
+        <option value="Paris, France">Paris, France</option>
+        <option value="Dubai, UAE">Dubai, UAE</option>
+        <option value="Mumbai, India">Mumbai, India</option>
+        <option value="Tokyo, Japan">Tokyo, Japan</option>
+      </select>
+
+      <label for="destination">Destination City:</label>
+      <select id="destination" required>
+        <option value="">-- Select City --</option>
+        <option value="Sydney, Australia">Sydney, Australia</option>
+        <option value="Singapore">Singapore</option>
+        <option value="Toronto, Canada">Toronto, Canada</option>
+        <option value="Berlin, Germany">Berlin, Germany</option>
+        <option value="Los Angeles, USA">Los Angeles, USA</option>
+      </select>
+
+      <label for="departureDate">Departure Date:</label>
+      <input type="date" id="departureDate" required>
+
+      <label for="returnDate">Return Date (optional):</label>
+      <input type="date" id="returnDate">
+
+      <label for="travelers">Number of Travelers:</label>
+      <div class="inline-options">
+        <input type="number" id="adults" placeholder="Adults" min="1" required>
+        <input type="number" id="children" placeholder="Children" min="0">
+        <input type="number" id="infants" placeholder="Infants" min="0">
+      </div>
+
+      <label for="class">Class / Package Type:</label>
+      <select id="class" required>
+        <option value="">-- Select --</option>
+        <option value="Economy">Economy</option>
+        <option value="Business">Business</option>
+        <option value="First Class">First Class</option>
+        <option value="Standard">Standard</option>
+        <option value="Deluxe">Deluxe</option>
+        <option value="Luxury">Luxury</option>
+      </select>
+
+      <!-- Accommodation & Transport -->
+      <h3>Accommodation & Transport</h3>
+      <label>Hotel Required?</label>
+      <div class="inline-options">
+        <label><input type="checkbox" id="hotelYes"> Yes</label>
+      </div>
+
+      <label for="room">Room Type:</label>
+      <select id="room">
+        <option value="">-- Select Room Type --</option>
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Suite">Suite</option>
+      </select>
+
+      <label for="transport">Transportation Preference:</label>
+      <select id="transport" required>
+        <option value="">-- Select --</option>
+        <option value="Flight">Flight</option>
+        <option value="Train">Train</option>
+        <option value="Bus">Bus</option>
+        <option value="Car Rental">Car Rental</option>
+      </select>
+
+      <!-- Additional Information -->
+      <h3>Additional Information</h3>
+      <label for="requests">Special Requests:</label>
+      <textarea id="requests" placeholder="Meals, wheelchair assistance, etc."></textarea>
+
+      <label for="address">Address (for billing/confirmation):</label>
+      <textarea id="address" required></textarea>
+
+      <label for="idproof">ID Proof Number (Passport, Aadhaar, etc.):</label>
+      <input type="text" id="idproof" required>
+
+      <!-- Payment Details -->
+      <h3>Payment Details</h3>
+      <label for="payment">Payment Method:</label>
+      <select id="payment" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Debit Card">Debit Card</option>
+        <option value="UPI">UPI</option>
+        <option value="Net Banking">Net Banking</option>
+        <option value="PayPal">PayPal</option>
+      </select>
+
+      <label for="cardNumber">Card Number:</label>
+      <input type="text" id="cardNumber">
+
+      <label for="expiry">Expiry Date:</label>
+      <input type="month" id="expiry">
+
+      <label for="cvv">CVV:</label>
+      <input type="password" id="cvv" maxlength="3">
+
+      <button type="submit">Book Now</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("travelForm");
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("Travel booking submitted successfully!");
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
